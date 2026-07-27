@@ -1097,14 +1097,7 @@ Decoder::DecodedBlockStatus Decoder::DecodeInstruction(uint64_t PC) {
     // Error while decoding instruction. We don't know the table or instruction size
     const auto InstSize = DecodeInst->InstSize;
     DecodeInst->TableInfo = nullptr;
-<<<<<<< ours
     DecodeInst->FaultAddress = NonExecutableAddress;
-    auto Result = ErrorDuringDecoding != DecodedBlockStatus::SUCCESS ? ErrorDuringDecoding :
-                  DecodeInst->InstSize                               ? DecodedBlockStatus::PARTIAL_DECODE_INST :
-                  HitNonExecutableRange                              ? DecodedBlockStatus::NOEXEC_INST :
-                                                                       DecodedBlockStatus::BAD_RELOCATION;
-=======
->>>>>>> theirs
     DecodeInst->InstSize = 0;
 
     // A decode error can be caused by substituting zero for an inaccessible
