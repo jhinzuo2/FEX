@@ -1,32 +1,30 @@
 name: Wine DLL artifacts
-
 on:
   push:
     branches:
       - main
-
 env:
   BUILD_TYPE: Release
-
 jobs:
   wine_dll_artifacts:
-    runs-on: ${{ matrix.arch }}
-    strategy:
-      matrix:
-        arch: [[self-hosted, ARM64, mingw]]
-      fail-fast: false
-
+    runs-on: ubuntu-24.04-arm
     steps:
     - uses: actions/checkout@v6
       with:
         fetch-depth: '0'
         fetch-tags: 'true'
 
-    - name: Add MingGW to PATH
-      run: echo "$HOME/llvm-mingw/build/bin/" >> $GITHUB_PATH
+    - name: Install llvm-mingw
+      run: |
+        set -e
+        cd "$HOME"
+        curl -L -o llvm-mingw.tar.xz \
+          "https://github.com/bylaws/llvm-mingw/releases/download/20250920/llvm-mingw-20250920-ucrt-ubuntu-22.04-aarch64.tar.xz"
+        tar xf llvm-mingw.tar.xz
+        mv llvm-mingw-*-aarch64 llvm-mingw
+        echo "$HOME/llvm-mingw/bin" >> "$GITHUB_PATH"
 
     - name: Checkout Submodules
-      # Need to update submodules
       run: |
         git submodule sync --recursive
         git submodule update --init --depth 1
